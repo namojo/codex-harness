@@ -15,13 +15,15 @@ This is a Codex port of the team-architecture factory pattern from `revfactory/h
 2. **Files make the harness durable.** Define reusable agent roles in `.agents/agents/` and reusable workflows in `.agents/skills/`. Avoid hiding role definitions only inside a one-off prompt.
 3. **Keep `AGENTS.md` as a pointer, not a dump.** Record scope rules, routing pointers, review guidelines, and change history. Put detailed workflows in skills.
 4. **Prefer the smallest useful team.** Start with 2-3 focused agents. Add complexity only when it improves verification, parallelism, or reuse.
-5. **Harnesses evolve.** After each use, capture feedback and update the relevant agent, skill, orchestrator, or `AGENTS.md` change history.
-6. **Validate before claiming completion.** Check file structure, frontmatter, trigger descriptions, data flow, and at least one realistic dry run.
+5. **Understand before building.** Get the domain, recurring workflow, and quality bar right before choosing any architecture. Ask the high-leverage unknowns, write requirements to `_workspace/00_requirements.md`, and confirm — a harness built on a wrong problem model is the most common failure (see Phase 1).
+6. **Harnesses evolve.** After each use, capture feedback and update the relevant agent, skill, orchestrator, or `AGENTS.md` change history.
+7. **Validate before claiming completion.** Check file structure, frontmatter, trigger descriptions, data flow, and at least one realistic dry run.
 
 ## Reference Files
 
 Read only what is needed:
 
+- `references/codex-domain-analysis.md`: requirements-elicitation framework — ambiguity test, question bank, repo exploration, requirements artifact, confirmation gate. Read in Phase 1, especially when the request is broad or the domain is unfamiliar.
 - `references/codex-agent-patterns.md`: execution modes, 6 architecture patterns, role separation criteria, agent file template.
 - `references/codex-orchestrator-template.md`: Codex-native orchestrator skill templates.
 - `references/codex-skill-writing-guide.md`: skill-authoring craft — pushy descriptions, Why-not-ALWAYS, progressive disclosure, script bundling, reuse design. Read before authoring any skill in Phase 4.
@@ -42,14 +44,17 @@ First inspect the current project state.
    - **Extension**: existing harness needs new agents, skills, or workflow branches.
    - **Maintenance**: audit, repair, synchronize, or update existing harness.
 3. Compare `AGENTS.md` pointers with actual files. Report drift when a referenced agent or skill is missing, stale, duplicated, or unreferenced.
-4. For maintenance requests, skip unrelated phases and edit only the necessary files.
+4. Report the classification and the planned scope to the user, and get confirmation before building. For maintenance requests, skip unrelated phases and edit only the necessary files.
 
-### Phase 1: Domain Analysis
+### Phase 1: Domain Analysis & Requirements Elicitation
 
-1. Identify the user's domain, recurring workflow, target outputs, and verification criteria.
-2. Inspect the repo enough to understand stack, existing docs, tests, and constraints.
-3. Detect user proficiency from context and adjust explanation style.
-4. Identify sensitive data boundaries, approval needs, and whether network/current information is required.
+This is where Codex harnesses most often fail: the model designs agents and skills before it understands the domain, the recurring workflow, or the quality bar. gpt-5.x is biased toward acting over interrogating ambiguous requirements, so this phase must deliberately counteract that. **The rule for this phase: understand before building; ask, don't assume.** Use `references/codex-domain-analysis.md` for the full elicitation framework.
+
+1. **Explore the repo first.** Read stack, entry points, existing docs, data model, tests/CI, conventions, and existing harness assets. Inferring from the repo is faster and more reliable than interrogating the user.
+2. **Characterize the problem** across all dimensions: domain & recurring workflow, inputs, outputs & format, quality bar & verification, constraints/safety/data, proficiency. Resolve what you can from the repo and strong defaults.
+3. **Ask the high-leverage unknowns.** Apply the ambiguity test (`codex-domain-analysis.md` §1): ask only when the answer changes the design, cannot be inferred, and is costly to undo. Batch 2–5 questions in one pass — not a long interrogation, not a one-at-a-time drip.
+4. **Write `_workspace/00_requirements.md`** before any architecture. List every inferred default explicitly under an Assumptions section so the user can override it; a silent assumption cannot be corrected.
+5. **Confirmation gate.** Present the requirements (especially Assumptions, Open questions, and a one-paragraph proposed direction) and get confirmation before Phase 2. For a small unambiguous request, collapse to a one-line confirmation — but never skip surfacing the assumptions.
 
 ### Phase 2: Team Architecture Design
 
@@ -223,6 +228,7 @@ Record material changes in `AGENTS.md` change history.
 - [ ] `.agents/skills/` contains reusable skills and one orchestrator skill for non-trivial workflows.
 - [ ] `_workspace/` is used for intermediate artifacts.
 - [ ] No `.claude/`, `CLAUDE.md`, `TeamCreate`, `TaskCreate`, `SendMessage`, Claude model names, or Claude-only command surfaces were introduced.
+- [ ] `_workspace/00_requirements.md` was written and confirmed with the user before architecture was chosen; inferred defaults are listed explicitly as assumptions.
 - [ ] New skills were checked for duplicate scope before creation.
 - [ ] New agents were checked for duplicate responsibilities before creation.
 - [ ] Skill descriptions are pushy and include follow-up keywords; bodies stay under ~500 lines.

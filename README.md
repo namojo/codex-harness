@@ -91,6 +91,7 @@ codex-harness/
     └── harness/
         ├── SKILL.md
         └── references/
+            ├── codex-domain-analysis.md          # requirements elicitation: ask, write, confirm
             ├── codex-agent-patterns.md         # execution modes, 6 patterns, role separation
             ├── codex-orchestrator-template.md   # orchestrator skill templates
             ├── codex-skill-writing-guide.md     # skill-authoring craft
@@ -200,6 +201,7 @@ codex-harness/
     └── harness/
         ├── SKILL.md
         └── references/
+            ├── codex-domain-analysis.md          # 요구사항 도출: 질문·명문화·확인
             ├── codex-agent-patterns.md         # 실행 모드, 6가지 패턴, 역할 분리 기준
             ├── codex-orchestrator-template.md   # 오케스트레이터 스킬 템플릿
             ├── codex-skill-writing-guide.md     # 스킬 작성 craft
