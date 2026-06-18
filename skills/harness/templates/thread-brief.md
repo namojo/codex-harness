@@ -47,12 +47,15 @@
 5. 위험 / blocker
 6. 제안하는 다음 단계
 
-파일 출력이 가능하면 다음에 저장한다.
+## 완료 계약 (필수 — 순서를 지킨다)
 
-`_workspace/03_thread_reports/{{thread_name}}.md`
+완료는 채팅 메시지가 아니라 **파일**로 신고한다. 팀장 스레드는 네 대화창을 볼 수 없고, 파일만 다시 읽어 완료를 확인한다.
 
-완료 시 다음을 보고한다.
+1. handoff report를 `_workspace/03_thread_reports/{{thread_name}}.md`에 **끝까지** 쓴다.
+2. report의 **마지막 줄**을 정확히 `THREAD_DONE: {{thread_name}}`로 둔다.
+3. 마지막 동작으로 빈 marker 파일 `_workspace/03_thread_reports/{{thread_name}}.done`를 만든다.
+4. 보조로 채팅에도 `THREAD_DONE: {{thread_name}}`를 출력한다(사람이 팀장 스레드로 옮길 수 있게).
 
-`THREAD_DONE: {{thread_name}}`
+> report를 다 쓰기 전에 marker(`.done`)를 만들지 않는다. marker는 "이 보고서는 더 이상 바뀌지 않는다"는 약속이다.
 
 > 출력 언어: 위 보고와 모든 산출물은 한국어로 작성한다(코드·경로·식별자·정착된 기술 용어 제외).

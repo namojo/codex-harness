@@ -79,6 +79,12 @@ description: "Codex용 thread-native harness를 만들고 진화시키는 메타
 12. **하네스는 진화한다.**  
    실행 후 무엇이 잘 작동했고 무엇이 실패했는지 기록하고, 역할·스킬·템플릿·게이트를 업데이트한다.
 
+13. **완료는 pull로 감지한다(파일 기반).**  
+   담당자 Thread의 채팅 메시지는 Orchestrator Thread로 자동 전달되지 않는다. 완료 신호를 채팅(`THREAD_DONE` 출력)에만 의존하면 팀장 스레드가 완료를 영영 알아차리지 못한다. 완료는 `_workspace/`의 done-marker(report 끝까지 작성 → 마지막 줄 sentinel → `.done` 파일)로 남기고, Orchestrator는 매 게이트마다 파일을 다시 읽어 확인한다. "report 파일 존재 ≠ 완료"임에 유의한다. 규약은 `references/codex-thread-orchestration-protocol.md`의 "완료 감지" 절을 따른다.
+
+14. **생성 미디어는 근거 위에서 만들고 적합성으로 거른다.**  
+   이미지·도표 등 생성형 미디어는 (a) 확정된 본문에 근거해 생성하고(본문 전 병렬 생성 금지), (b) 이미지 1장마다 대상 섹션·핵심 메시지·금지 요소를 명시하며, (c) 작성자가 아닌 독립 reviewer가 관련성·정확성·정보성으로 판정한다. 의미 있는 이미지가 불가하면 "이미지 없음"이 기본이다. "예쁜데 의미 없는 이미지"는 실패한 산출물이다. 규약은 프로토콜의 "생성 미디어 게이트" 절을 따른다.
+
 ## 참고 문서
 
 필요한 문서만 읽어라.
@@ -354,6 +360,8 @@ Thread-Native 원칙:
 - **모든 phase gate에 통과/반려 루브릭이 있음** — "report 도착"이 아니라 측정 가능한 합격 기준.
 - **사용자 의사결정 지점이 식별·문서화됨** — Phase 1의 결정 지점이 phase plan에 게이트로 반영됨.
 - **`_workspace/00_requirements.md`에 측정 가능한 quality bar가 있음** — 막연한 "좋은 결과"가 아님.
+- **완료 감지가 파일 기반(pull)임** — 모든 brief에 완료 계약(report 끝까지 작성 → 마지막 줄 sentinel → `.done` marker)이 있고, Orchestrator phase plan에 done-marker 확인 루프가 있음. 채팅 메시지에만 의존하는 완료 신호가 없음.
+- **생성 미디어 단계에 근거·게이트가 있음** — 이미지 등은 확정 본문 이후 생성되고, 이미지별 계약과 독립 적합성 reviewer, "이미지 없음" 선택지가 명시됨.
 
 산출물 언어 검증:
 
@@ -373,6 +381,8 @@ Thread-Native 원칙:
 | Thread가 너무 많음 | 역할 병합/단순화 |
 | Skill trigger가 약함 | skill `description` |
 | 안전 문제가 있음 | sandbox/profile/hook/AGENTS policy |
+| 팀장이 담당자 완료를 못 알아챔 | brief의 완료 계약 + Orchestrator의 done-marker 확인 루프(완료 감지 절) |
+| 무의미·부정확한 이미지가 삽입됨 | 미디어 생성 순서(본문 이후) + 이미지 계약 + 독립 적합성 게이트(생성 미디어 게이트 절) |
 
 중요한 변경은 `AGENTS.md` change history에 기록한다.
 
