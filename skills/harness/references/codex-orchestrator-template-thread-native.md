@@ -79,10 +79,14 @@ _workspace/
 
 필수 report가 오기 전에는 merge 단계로 넘어가지 않는다.
 
+> **완료는 pull로 확인한다.** 담당자 Thread의 채팅 메시지는 너에게 자동 전달되지 않는다. 완료는 `_workspace/`의 done-marker를 다시 읽어 확인한다. "곧 끝났겠지"라고 가정하지 않는다. 규약은 `references/codex-thread-orchestration-protocol.md`의 "완료 감지" 절을 따른다.
+
 ### Phase 3: 게이트와 병합
 
-1. 필수 report를 모두 읽는다.
-2. **게이트 루브릭으로 판정한다** — "report가 왔는가"가 아니라 "quality bar를 충족했는가"를 본다. 미달이면 통과시키지 말고 해당 Thread를 rerun하거나 follow-up specialist를 붙인다. 작성자 본인이 아니라 orchestrator/독립 reviewer가 판정한다.
+1. **완료 확인 루프(pull-based reconciliation)** — 각 필수 Thread에 대해 파일을 다시 읽는다: `03_thread_reports/<thread>.done` marker 존재 + report 마지막 줄이 `THREAD_DONE: <thread>` + 본문이 형식을 갖춤. 셋 다 충족해야 `done`이다. 확인 결과로만 thread board status를 갱신한다. 모두 `done`이 아니면 다음으로 넘어가지 않고, 정체 시 진행 보고 요청·부분 진행·escalate 중 택한다.
+2. 필수 report를 모두 읽는다.
+3. **게이트 루브릭으로 판정한다** — "report가 왔는가"가 아니라 "quality bar를 충족했는가"를 본다. 미달이면 통과시키지 말고 해당 Thread를 rerun하거나 follow-up specialist를 붙인다. 작성자 본인이 아니라 orchestrator/독립 reviewer가 판정한다.
+4. **생성 미디어가 있으면 적합성 게이트를 적용한다** — 이미지·도표는 최종 본문이 확정된 뒤 생성하고, 독립 reviewer가 {섹션 본문, 의도 메시지}와 대조해 관련성·정확성·정보성·톤을 판정한다. 미달이면 반려하고, 의미 있는 이미지가 불가하면 "이미지 없음"으로 둔다. 규약은 프로토콜의 "생성 미디어 게이트" 절을 따른다.
 3. thread board의 status를 갱신한다.
 4. 충돌을 해결하거나 follow-up specialist thread를 만든다. 상충 정보는 숨기지 않는다.
 5. merge note와 게이트 판정 근거를 `_workspace/04_merge_inputs/{phase}.md`에 쓴다.
@@ -124,4 +128,8 @@ _workspace/
 - 작은 작업을 single thread로 축소
 - 게이트 루브릭 미달 → rerun으로 품질 회복
 - 의사결정 지점 발생 → 사용자에게 질문
+- 담당자 Thread 완료를 채팅이 아니라 done-marker로 감지
+- report 파일은 있으나 marker가 없는 경우(작성 중) → 미완료로 판정
+- 본문 확정 전 이미지 생성 시도 → 차단, 본문 이후로 미룸
+- 무의미·부정확 이미지 → 적합성 게이트에서 반려, "이미지 없음" 허용
 ```
