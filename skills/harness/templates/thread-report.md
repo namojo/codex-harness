@@ -4,7 +4,7 @@
 
 done | blocked | partial
 
-## Conclusion first
+## 결론 먼저
 
 - ...
 - ...
