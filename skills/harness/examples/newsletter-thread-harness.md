@@ -1,6 +1,6 @@
-# Example: Newsletter Thread-Orchestrated Harness
+# 예시: 뉴스레터 Thread-Orchestrated Harness
 
-## Architecture
+## 아키텍처
 
 Fan-out/Fan-in + Pipeline Gates 구조다.
 
@@ -21,14 +21,14 @@ Orchestrator Thread
     -> packaging Thread
 ```
 
-## Orchestrator Rule
+## Orchestrator 규칙
 
 Orchestrator Thread는 직접 리서치하거나 글을 쓰지 않는다.  
-역할은 brief, gate, merge, continuation decision이다.
+역할은 brief, gate, merge, continuation decision이다. 모든 산출물은 한국어로 작성한다.
 
 ## Agent Threads
 
-| Thread | Role | Output |
+| Thread | 역할 | 산출물 |
 | --- | --- | --- |
 | research-ai-news | AI 뉴스 리서처 | `_workspace/03_thread_reports/research-ai-news.md` |
 | research-display-impact | 도메인 영향 리서처 | `_workspace/03_thread_reports/research-display-impact.md` |
@@ -39,7 +39,7 @@ Orchestrator Thread는 직접 리서치하거나 글을 쓰지 않는다.
 | image | 시각 콘셉트 기획자 | `_workspace/03_thread_reports/image.md` |
 | packaging | HTML/PDF 패키저 | `_workspace/03_thread_reports/packaging.md` |
 
-## Gate Rule
+## 게이트 규칙
 
 이전 phase의 필수 report가 `done`이거나 명시적으로 `partial` 수용되기 전에는 다음 phase를 시작하지 않는다.
 
@@ -50,19 +50,19 @@ Orchestrator Thread는 직접 리서치하거나 글을 쓰지 않는다.
 
 너는 AI 뉴스 리서치 담당 Agent Thread다.
 
-## Mission
+## 미션
 
 이번 뉴스레터에 포함할 AI 업계 주요 뉴스를 조사한다.
 
-## Boundaries
+## 경계
 
 - display impact 분석은 하지 않는다.
 - newsletter 본문 작성은 하지 않는다.
 - 출처 없는 사실을 단정하지 않는다.
 
-## Output
+## 출력
 
-`_workspace/03_thread_reports/research-ai-news.md`에 handoff report를 작성한다.
+`_workspace/03_thread_reports/research-ai-news.md`에 handoff report를 한국어로 작성한다.
 
 완료 시 `THREAD_DONE: research-ai-news`라고 보고한다.
 ```

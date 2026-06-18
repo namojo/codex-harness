@@ -10,6 +10,8 @@ description: "{domain} 작업을 Codex Thread-Orchestrated Harness로 조율합�
 
 # {Domain} Orchestrator
 
+> 출력 언어: 이 오케스트레이터가 만드는 brief, 보고 요약, 사용자 질문, merge note는 모두 한국어로 작성한다(코드·경로·식별자·정착된 기술 용어 제외).
+
 ## 언제 사용할까
 
 사용자가 {domain_workflow}를 요청할 때 사용한다. 특히 작업이 반복적이거나, 역할 분리·병렬 처리·긴 맥락·독립 리뷰가 필요한 경우 사용한다.
@@ -32,14 +34,14 @@ description: "{domain} 작업을 Codex Thread-Orchestrated Harness로 조율합�
 - partial rerun 처리
 - harness evolution
 
-## Agent Thread Roster
+## Agent Thread 명단(Roster)
 
-| Thread name | Role file | Skill(s) | Owns | Output | Gate rubric |
+| Thread 이름 | 역할 파일 | 스킬 | 담당 범위 | 산출물 | 게이트 루브릭 |
 | --- | --- | --- | --- | --- | --- |
 | {thread-a} | `.agents/agents/{agent-a}.md` | `{skill-a}` | {scope-a} | `_workspace/03_thread_reports/{thread-a}.md` | {통과 조건} |
 | {thread-b} | `.agents/agents/{agent-b}.md` | `{skill-b}` | {scope-b} | `_workspace/03_thread_reports/{thread-b}.md` | {통과 조건} |
 
-## Workspace
+## 작업 공간(Workspace)
 
 다음을 사용한다.
 
@@ -53,15 +55,15 @@ _workspace/
   90_decisions.md
 ```
 
-## Workflow
+## 워크플로우(Workflow)
 
-### Phase 0: Context check
+### Phase 0: 맥락 점검
 
 1. `AGENTS.md`를 읽는다.
 2. 기존 `_workspace/` 파일이 있으면 확인한다.
 3. 이번 작업이 신규 실행인지, 이어서 하는 작업인지, partial rerun인지 판단한다.
 
-### Phase 1: Plan and brief
+### Phase 1: 계획과 brief 작성
 
 1. `_workspace/00_requirements.md`를 작성 또는 업데이트한다. 측정 가능한 quality bar를 포함한다.
 2. **의사결정 지점 확인** — 품질 기준선, 범위, 패턴/팀 크기, trade-off, 민감 정보에 모호함이 있으면 가정으로 진행하지 말고 사용자에게 묶어서 묻는다(선택지 + 추천안 + 이유). 결정은 `_workspace/90_decisions.md`에 기록한다.
@@ -69,15 +71,15 @@ _workspace/
 4. `_workspace/01_thread_board.md`를 만든다.
 5. Agent Thread별 brief를 `_workspace/02_thread_briefs/`에 작성한다. 각 brief에 quality bar를 명시한다.
 
-### Phase 2: Start parallel work
+### Phase 2: 병렬 작업 시작
 
 사용자에게 어떤 Agent Thread를 만들지 알려준다. host가 thread/subagent 생성 기능을 제공하면 그것을 사용한다.
 
-각 Agent Thread에 붙여 넣을 정확한 brief를 제공한다.
+각 Agent Thread에 붙여 넣을 정확한 brief를 한국어로 제공한다.
 
 필수 report가 오기 전에는 merge 단계로 넘어가지 않는다.
 
-### Phase 3: Gate and merge
+### Phase 3: 게이트와 병합
 
 1. 필수 report를 모두 읽는다.
 2. **게이트 루브릭으로 판정한다** — "report가 왔는가"가 아니라 "quality bar를 충족했는가"를 본다. 미달이면 통과시키지 말고 해당 Thread를 rerun하거나 follow-up specialist를 붙인다. 작성자 본인이 아니라 orchestrator/독립 reviewer가 판정한다.
@@ -86,23 +88,23 @@ _workspace/
 5. merge note와 게이트 판정 근거를 `_workspace/04_merge_inputs/{phase}.md`에 쓴다.
 6. 품질을 좌우하는 결정이나 trade-off가 드러나면 사용자에게 확인을 받는다.
 
-### Phase 4: Deliver
+### Phase 4: 전달
 
-최종 산출물을 만들거나 packager thread에 넘긴다.
+최종 산출물을 만들거나 packager thread에 넘긴다. 최종 산출물은 한국어로 작성한다.
 
-### Phase 5: Evolve
+### Phase 5: 진화
 
 다음 실행에서 개선할 점을 묻고, role·skill·template·gate를 업데이트한다.
 
-## Thread brief template
+## Thread brief 템플릿
 
 `templates/thread-brief.md`를 사용한다.
 
-## Handoff report template
+## Handoff report 템플릿
 
 `templates/thread-report.md`를 사용한다.
 
-## Failure handling
+## 실패 처리(Failure handling)
 
 | 상황 | 대응 |
 | --- | --- |
@@ -113,7 +115,7 @@ _workspace/
 | Thread 생성이 불가 | file-mediated `codex exec` job으로 fallback하고 한계를 명시한다. |
 | 자동화 위험이 큼 | interactive로 유지하거나 `read-only` sandbox를 사용한다. |
 
-## Test scenarios
+## 테스트 시나리오(Test scenarios)
 
 - 정상 fan-out/fan-in 실행
 - 특정 Thread만 partial rerun

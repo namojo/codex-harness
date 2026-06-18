@@ -1,6 +1,8 @@
 # Handoff Report: {{thread_name}}
 
-## Status
+> 이 보고서는 한국어로 작성한다(코드·경로·식별자·정착된 기술 용어 제외).
+
+## 상태(Status)
 
 done | blocked | partial
 
@@ -10,19 +12,19 @@ done | blocked | partial
 - ...
 - ...
 
-## Deliverables
+## 산출물
 
 - ...
 
-## Evidence or files touched
+## 근거 / 수정한 파일
 
 - ...
 
-## Risks / blockers
+## 위험 / blocker
 
 - ...
 
-## Quality self-check (게이트 제출 전 자기 평가)
+## 품질 자기 점검 (게이트 제출 전 자기 평가)
 
 - [ ] quality bar의 각 기준을 충족했는가 (미충족 항목 명시)
 - [ ] (리서치) 핵심 주장이 2+ 독립 소스로 교차 검증되었는가
@@ -34,10 +36,10 @@ done | blocked | partial
 
 - none | ... (있다면 선택지와 추천안을 함께)
 
-## Needs from orchestrator
+## Orchestrator에 필요한 것
 
 - none | ...
 
-## Suggested next step
+## 제안하는 다음 단계
 
 - ...

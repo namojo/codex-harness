@@ -23,6 +23,23 @@ description: "Codex용 thread-native harness를 만들고 진화시키는 메타
 - 선택적 hooks
 - 선택적 MCP
 
+## 산출물 언어 (필수)
+
+이 하네스가 **생성하는 모든 산출물은 한국어로 작성한다.** 사용자가 명시적으로 다른 언어를 요청하지 않는 한 기본값은 한국어다. 대상:
+
+- `AGENTS.md`
+- `.agents/agents/<role>.md` (역할 정의: 책임·휴리스틱·안티패턴 등 본문 전부)
+- `.agents/skills/<skill>/SKILL.md` 및 그 `references/`, `templates/`
+- Orchestrator Skill 본문과 thread roster 설명
+- `_workspace/`의 requirements, thread board, brief, report, decisions
+- Agent Thread에 붙여 넣을 brief와 handoff report
+- 사용자에게 보내는 질문·진행 보고·최종 요약
+
+규칙:
+
+- frontmatter `name`은 영문 kebab-case로 두되, `description`과 본문은 한국어로 쓴다.
+- `Orchestrator Thread`, `phase gate`, `fan-out/fan-in`, `handoff report` 같은 **정착된 기술 용어는 영어 그대로** 쓰되, 설명·지시·판단 기준은 한국어로 서술한다(이 문서의 문체를 그대로 따른다).
+- 코드·경로·명령·식별자는 번역하지 않는다.
 
 ## 핵심 원칙
 
@@ -301,7 +318,7 @@ _workspace/
 - safety/data rule
 - change history
 
-`AGENTS.md`에 긴 prompt를 모두 넣지 말고, 자세한 내용은 skill/template을 참조하게 한다.
+`AGENTS.md` 본문은 한국어로 작성한다. 긴 prompt를 모두 넣지 말고, 자세한 내용은 skill/template을 참조하게 한다. `AGENTS.md`에 "이 하네스의 모든 산출물은 한국어로 작성한다"는 출력 언어 규칙을 명시해, 이후 세션에서도 한국어 산출이 유지되게 한다.
 
 ### Phase 9: 선택적 Codex 자동화
 
@@ -337,6 +354,11 @@ Thread-Native 원칙:
 - **모든 phase gate에 통과/반려 루브릭이 있음** — "report 도착"이 아니라 측정 가능한 합격 기준.
 - **사용자 의사결정 지점이 식별·문서화됨** — Phase 1의 결정 지점이 phase plan에 게이트로 반영됨.
 - **`_workspace/00_requirements.md`에 측정 가능한 quality bar가 있음** — 막연한 "좋은 결과"가 아님.
+
+산출물 언어 검증:
+
+- **생성된 역할·스킬·AGENTS.md·brief·report 본문이 한국어로 작성됨** (frontmatter `name`, 코드·경로·식별자·정착된 기술 용어 제외).
+- **`AGENTS.md`에 출력 언어 규칙이 명시됨** — 이후 세션에서도 한국어 산출이 유지되도록.
 
 ### Phase 11: 진화
 
