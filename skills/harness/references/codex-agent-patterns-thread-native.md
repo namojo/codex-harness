@@ -125,6 +125,8 @@ Top Orchestrator
 - 같은 context와 checklist를 사용한다.
 - 조율 비용이 작업 비용보다 크다.
 
+> **단, 합친다 ≠ 얕게 만든다.** 역할을 합쳐 수를 줄이더라도, 합쳐진 역할은 두 영역의 전문가 판단 기준을 모두 담아야 한다. 역할 수를 줄이는 것이 깊이를 줄이는 핑계가 되어선 안 된다. 전문성 요건은 `references/codex-expertise-and-quality.md`를 따른다.
+
 ## Thread 충돌 정책
 
 같은 파일을 동시에 수정하지 않도록 한다.

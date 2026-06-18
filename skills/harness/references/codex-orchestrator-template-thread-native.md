@@ -34,10 +34,10 @@ description: "{domain} 작업을 Codex Thread-Orchestrated Harness로 조율합�
 
 ## Agent Thread Roster
 
-| Thread name | Role file | Skill(s) | Owns | Output |
-| --- | --- | --- | --- | --- |
-| {thread-a} | `.agents/agents/{agent-a}.md` | `{skill-a}` | {scope-a} | `_workspace/03_thread_reports/{thread-a}.md` |
-| {thread-b} | `.agents/agents/{agent-b}.md` | `{skill-b}` | {scope-b} | `_workspace/03_thread_reports/{thread-b}.md` |
+| Thread name | Role file | Skill(s) | Owns | Output | Gate rubric |
+| --- | --- | --- | --- | --- | --- |
+| {thread-a} | `.agents/agents/{agent-a}.md` | `{skill-a}` | {scope-a} | `_workspace/03_thread_reports/{thread-a}.md` | {통과 조건} |
+| {thread-b} | `.agents/agents/{agent-b}.md` | `{skill-b}` | {scope-b} | `_workspace/03_thread_reports/{thread-b}.md` | {통과 조건} |
 
 ## Workspace
 
@@ -63,10 +63,11 @@ _workspace/
 
 ### Phase 1: Plan and brief
 
-1. `_workspace/00_requirements.md`를 작성 또는 업데이트한다.
-2. architecture pattern을 선택한다.
-3. `_workspace/01_thread_board.md`를 만든다.
-4. Agent Thread별 brief를 `_workspace/02_thread_briefs/`에 작성한다.
+1. `_workspace/00_requirements.md`를 작성 또는 업데이트한다. 측정 가능한 quality bar를 포함한다.
+2. **의사결정 지점 확인** — 품질 기준선, 범위, 패턴/팀 크기, trade-off, 민감 정보에 모호함이 있으면 가정으로 진행하지 말고 사용자에게 묶어서 묻는다(선택지 + 추천안 + 이유). 결정은 `_workspace/90_decisions.md`에 기록한다.
+3. architecture pattern을 선택한다.
+4. `_workspace/01_thread_board.md`를 만든다.
+5. Agent Thread별 brief를 `_workspace/02_thread_briefs/`에 작성한다. 각 brief에 quality bar를 명시한다.
 
 ### Phase 2: Start parallel work
 
@@ -79,10 +80,11 @@ _workspace/
 ### Phase 3: Gate and merge
 
 1. 필수 report를 모두 읽는다.
-2. thread board의 status를 갱신한다.
-3. 충돌을 해결하거나 follow-up specialist thread를 만든다.
-4. merge note를 `_workspace/04_merge_inputs/{phase}.md`에 쓴다.
-5. workflow상 필요하면 사용자 확인을 받는다.
+2. **게이트 루브릭으로 판정한다** — "report가 왔는가"가 아니라 "quality bar를 충족했는가"를 본다. 미달이면 통과시키지 말고 해당 Thread를 rerun하거나 follow-up specialist를 붙인다. 작성자 본인이 아니라 orchestrator/독립 reviewer가 판정한다.
+3. thread board의 status를 갱신한다.
+4. 충돌을 해결하거나 follow-up specialist thread를 만든다. 상충 정보는 숨기지 않는다.
+5. merge note와 게이트 판정 근거를 `_workspace/04_merge_inputs/{phase}.md`에 쓴다.
+6. 품질을 좌우하는 결정이나 trade-off가 드러나면 사용자에게 확인을 받는다.
 
 ### Phase 4: Deliver
 
@@ -118,4 +120,6 @@ _workspace/
 - report 누락
 - report 충돌
 - 작은 작업을 single thread로 축소
+- 게이트 루브릭 미달 → rerun으로 품질 회복
+- 의사결정 지점 발생 → 사용자에게 질문
 ```

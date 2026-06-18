@@ -40,6 +40,7 @@ codex-harness lives at the **L3 Meta-Factory** layer — the layer that generate
 ## Key Features
 
 - **Thread-Native Team Design** — 6 architectural patterns (Pipeline, Fan-out/Fan-in, Expert Pool, Producer-Reviewer, Supervisor, Hierarchical Delegation) mapped onto an Orchestrator Thread + Agent Threads.
+- **Expert-Level Roles, Not Generic Doers** — Every agent role must encode professional judgment: expert heuristics, decision rules, anti-patterns, domain quality bars, and (for research roles) a search/query strategy. The harness asks you at consequential decision points instead of assuming.
 - **Skill Generation** — Auto-generates reusable skills with Progressive Disclosure (`references/`, `templates/`, `scripts/`) for efficient context management.
 - **File-Mediated Orchestration** — `_workspace/` carries thread briefs, handoff reports, merge inputs, and decisions across sessions, making threads durable and partial reruns possible.
 - **Codex-Native Safety** — Risk is bounded by sandbox/profile/hook policy and `config.toml` profiles, not by prose alone.
@@ -136,6 +137,7 @@ codex-harness/
             ├── codex-agent-patterns-thread-native.md    # 6 patterns, thread-mapped
             ├── codex-orchestrator-template-thread-native.md
             ├── codex-native-surfaces.md                 # sandbox, config.toml, exec, MCP
+            ├── codex-expertise-and-quality.md           # expert judgment, query strategy, gate rubrics
             ├── codex-skill-writing-guide.md
             └── codex-skill-testing-guide.md
 ```
@@ -321,6 +323,7 @@ codex-harness는 **L3 Meta-Factory** 계층 — 다른 하네스를 만들어 �
 ## 핵심 기능
 
 - **Thread-Native 팀 설계** — 6가지 아키텍처 패턴(Pipeline, Fan-out/Fan-in, Expert Pool, Producer-Reviewer, Supervisor, Hierarchical Delegation)을 Orchestrator Thread + Agent Threads로 매핑.
+- **전문가 수준 역할 (generic doer 금지)** — 모든 에이전트 역할은 전문가 판단 기준을 내장한다: 전문가 휴리스틱, 의사결정 규칙, 안티패턴, 도메인 품질 기준선, (리서치 역할은) 검색·쿼리 전략. 하네스는 결과를 좌우하는 결정 지점에서 가정 대신 사용자에게 묻는다.
 - **스킬 생성** — Progressive Disclosure(`references/`, `templates/`, `scripts/`)를 적용한 재사용 스킬을 자동 생성해 맥락을 효율적으로 관리.
 - **파일 매개 오케스트레이션** — `_workspace/`가 thread brief, handoff report, merge input, decision을 세션 너머로 보존해 스레드를 durable하게 만들고 부분 재실행을 가능하게 함.
 - **Codex 네이티브 안전성** — 위험을 산문이 아니라 sandbox/profile/hook 정책과 `config.toml` 프로파일로 제한.
@@ -417,6 +420,7 @@ codex-harness/
             ├── codex-agent-patterns-thread-native.md    # 6패턴, thread 매핑
             ├── codex-orchestrator-template-thread-native.md
             ├── codex-native-surfaces.md                 # sandbox, config.toml, exec, MCP
+            ├── codex-expertise-and-quality.md           # expert judgment, query strategy, gate rubrics
             ├── codex-skill-writing-guide.md
             └── codex-skill-testing-guide.md
 ```
